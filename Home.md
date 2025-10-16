@@ -8,7 +8,7 @@ In the GUI, go to **Tools -> Filter the data -> Basic FIR filter** and set the "
 * Step 2: In the GUI, go to **Edit -> Channel locations**, to import channel labels/locations.  
 Make sure a) EEG channel labels (e.g. "Fp1", "Fz", etc without any trailing characters) or b) EEG channel locations (e.g. XYZ coordinates) are present in the EEG.chanlocs structure. 
 
-* Step 3: Launch the GEDAI plugin. For the leadfield matrix type, depending on Step 2 above, a) use option "precomputed", for b) use option "interpolated".
+* Step 3: Launch the GEDAI plugin. For the leadfield matrix, depending on Step 2 above, a) use option "precomputed", for b) use option "interpolated".
 
 
 ***
