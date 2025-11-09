@@ -1,14 +1,12 @@
 Basic instructions for using the GEDAI plugin
 ***
 
-
-* Step 1: We recommend high-passing the data before GEDAI denoising (e.g. > 0.5 Hz or > 1 Hz).  
-In the GUI, go to **Tools -> Filter the data -> Basic FIR filter** and set the "Lower edge of the frequency pass band (Hz)" to 0.5 or 1 Hz.
-
-* Step 2: In the GUI, go to **Edit -> Channel locations**, to import channel labels/locations.  
+* Step 1: After importing the EEG data, go to **Edit -> Channel locations**, to import channel labels/locations (unless already done so).
 Make sure a) EEG channel labels (e.g. "Fp1", "Fz", etc without any trailing characters) or b) EEG channel locations (e.g. XYZ coordinates) are present in the EEG.chanlocs structure. 
 
-* Step 3: Launch the GEDAI plugin. For the leadfield matrix, depending on Step 2 above, a) use option "precomputed", for b) use option "interpolated".
+* Step 2:  Launch the GEDAI plugin. We recommend high-passing the data when GEDAI denoising (e.g. low-cut frequency = 0.5 Hz)
+
+* Step 3: For the leadfield matrix type, depending on Step 1 above, a) use option "precomputed", for b) use option "interpolated".
 
 
 ***
