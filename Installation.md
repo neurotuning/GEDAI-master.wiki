@@ -11,4 +11,4 @@ First, go to the folder `[YOUR-EEGLAB-PATHWAY]\plugins\` in the terminal, then r
 Alternatively, you can download the ZIP file and unzip it into the specified folder.
 
 # With other toolboxes
-The GEDAI plugin has also been integrated into FieldTrip and Brainstorm, and can be downloaded via these toolboxes.
+The GEDAI plugin has also been integrated into **FieldTrip **and **Brainstorm**, and can be downloaded via these toolboxes.
