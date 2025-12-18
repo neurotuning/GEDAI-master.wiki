@@ -19,3 +19,5 @@ This wiki will only focus on EEGLAB's version.
 
 ***
 Once the installation is complete, you can find the GEDAI button in the menu to launch it.
+
+<img width="513" height="452" alt="menu" src="https://github.com/user-attachments/assets/b6e15eff-c149-434e-b118-a70adced4e0c" />
