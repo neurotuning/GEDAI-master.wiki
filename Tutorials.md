@@ -1,6 +1,7 @@
 # Import dataset and preparation
 
-After importing your EEG data, go to Edit -> Channel locations, to import channel labels/locations (unless already done so). Make sure a) EEG channel labels (e.g. "Fp1", "Fz", etc without any trailing characters) or b) EEG channel locations (e.g. XYZ coordinates) are present in the EEG.chanlocs structure.
+After importing your EEG data (in this tutorial, we use the example dataset located in the `example data` folder:  [./example data/empirical_NOISE_EOG_EMG.set](https://github.com/neurotuning/GEDAI-master/blob/main/example%20data/empirical_NOISE_EOG_EMG.set)), go to Edit -> Channel locations, to import channel labels/locations (unless already done so). Make sure a) EEG channel labels (e.g. "Fp1", "Fz", etc without any trailing characters) or b) EEG channel locations (e.g. XYZ coordinates) are present in the EEG.chanlocs structure.
+
 
 # Using the interface
 
@@ -17,7 +18,13 @@ If you prefer to reject very "bad" epochs during denoising (i.e. prevent GEDAI f
 
 # Output
 
+## Plot
+
+The plot is displayed automatically. 
+
 * plot with option [n;d;o etc] 
+
+## SENSAI Score and ENOVA Score
 
 # Using the command line
 
