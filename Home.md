@@ -1,8 +1,8 @@
 Here you can find the tutorials for the GEDAI plugin.
 
-* [Installation](docs/Installation.md)
+* [Installation](Installation)
 
-* [Tutorials](docs/Tutorials.md)
+* [Tutorials](Tutorials)
 
 
 May the EEG force be with you 👍
