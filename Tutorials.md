@@ -32,18 +32,18 @@ _**Figure 2**. GEDAI graphical user interface_
 ### Parameters setting (Optional)
 
 * **Denoising strength**: Variable determining deartifacting strength. 
-1. **"auto"** _[Default]_
-2. **"auto+"**: Stronger threshold, might remove more noise at the expense of signal
-3. **"auto-"**: Milder threshold, might retain more signal at the expense of noise.
+> 1. **"auto"** _[Default]_
+> 2. **"auto+"**: Stronger threshold, might remove more noise at the expense of signal
+> 3. **"auto-"**: Milder threshold, might retain more signal at the expense of noise.
 
 * **Leadfield matrix**: Matrix used as a reference for deartifacting.
-1. **"precomputed"** _[Default]_: Use a BEM leadfield for standard electrode locations precomputed through OPENMEEG (343 electrodes) based on 10-5 system. 
-2. **"interpolated"**: uses the precomputed leadfield and interpolates it to non-standard electrode locations. 
-3. Customizing your own covariance matrix: you can input a "custom" covariance matrix (with dimensions channel x channel) via a MATLAB variable; this option is only available when calling the GEDAI function from the command line (see [Using the command line](#using-the-command-line)).
+> 1. **"precomputed"** _[Default]_: Use a BEM leadfield for standard electrode locations precomputed through OPENMEEG (343 electrodes) based on 10-5 system. 
+> 2. **"interpolated"**: uses the precomputed leadfield and interpolates it to non-standard electrode locations. 
+> 3. Customizing your own covariance matrix: you can input a "custom" covariance matrix (with dimensions channel x channel) via a MATLAB variable; this option is only available when calling the GEDAI function from the command line (see [Using the command line](#using-the-command-line)).
 
 * **Epoch size** _[Default:12]_: Number of wave cycles for each wavelet band.
 
-* **Low-cut frequency** _[Default:0.5]_: We recommend high-passing the data when GEDAI denoising (e.g. set the low-cut frequency = 0.5 Hz)
+* **Low-cut frequency** _[Default:0.5]_: High-passing the data when GEDAI denoising is recommended (e.g. set the low-cut frequency = 0.5 Hz).
 
 * **Reject bad epochs** _[Default: false]_: If you prefer to reject very "bad" epochs during denoising (i.e. prevent GEDAI from cleaning them), they can be removed using their ENOVA (Explained Noise Variance), which is bounded between 0 and 1. The ENOVA is the variance explained of the noise removed by GEDAI, expressed as a proportion of the variance of the original EEG data. The default ENOVA threshold (e.g. 0.9 _[Default]_) removes epochs with more than 90% noise variance, while a more aggressive ENOVA threshold (e.g. 0.3) would remove all epochs > 30% noise.
 
