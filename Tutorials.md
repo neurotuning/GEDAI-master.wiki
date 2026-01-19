@@ -64,8 +64,7 @@ _**Figure 3**. Default output plot in mode superposition_
 
 As indicated in the `Keyboard shortcuts`, the noisy part removed by gedai can be visualized by pressing `[d]`; to display the original or the cleaned new data, press `[o]` or `[n]` respectively; Press `[b]` to return to the default superposition view, which allows direct comparison between the original and cleaned signals.
 
-
-<img width="320" height="210" alt="diff" src="https://github.com/user-attachments/assets/46f235f1-cfcf-42ab-8b62-ac4081854b06" />  <img width="320" height="210" alt="new" src="https://github.com/user-attachments/assets/ac4887c9-10c5-40ae-bbe9-a924ae372eed" />  <img width="320" height="210" alt="old" src="https://github.com/user-attachments/assets/eca9fccd-6284-48a9-9c72-0297ded4b6dd" />
+<img width="400" height="270" alt="diff" src="https://github.com/user-attachments/assets/46f235f1-cfcf-42ab-8b62-ac4081854b06" />  <img width="400" height="270" alt="new" src="https://github.com/user-attachments/assets/ac4887c9-10c5-40ae-bbe9-a924ae372eed" />  <img width="400"  height="270" alt="old" src="https://github.com/user-attachments/assets/eca9fccd-6284-48a9-9c72-0297ded4b6dd" />
 
 _**Figure 4**. Output plots in mode difference/cleaned/original_
 
