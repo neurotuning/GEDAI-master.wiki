@@ -68,9 +68,9 @@ As indicated in the `Keyboard shortcuts`, the noisy part removed by gedai can be
 
 _**Figure 4**. Output plots in mode difference/cleaned/original_
 
-## SENSAI Score and ENOVA Score
+## SENSAI Score and ENOVA
 
-The **SENSAI Score** (% alignment to the theoretical leadfield) and **ENOVA Score** (% noise variance removed) are printed in the Command Window. Both scores serve as quantitative measures of denoising. A detailed explanation of the SENSAI Score can be found in our paper.
+The **SENSAI Score** (% alignment to the theoretical leadfield) and **ENOVA** (% noise variance removed) are printed in the Command Window. Both scores serve as quantitative measures of denoising. A detailed explanation of the SENSAI Score can be found in our paper.
 
 <img width="418" height="364" alt="scores" src="https://github.com/user-attachments/assets/ef136a4f-7064-451b-a6a0-d7ec648784e0" />
 
