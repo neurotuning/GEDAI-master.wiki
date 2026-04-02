@@ -50,7 +50,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 
 **Q: What does the "Epoch size" parameter in GEDAI mean, then?**
 
-**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wave cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs.
+**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wave cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs. If you want more "dynamic" denoising (i.e. sensitivity to artifacts with shorter duration) you can decrease the epoch size from 12 cycles to 6 cycles, for example.
 
 **Q: GEDAI runs out of memory on my computer with long datasets. What should I do?**
 
@@ -62,11 +62,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 
 **Q: What sampling rate is ideal for GEDAI?**
 
-**A:** High original sampling rates (e.g., 1000 Hz) require too many wavelet levels to accurately reach low frequencies. **It is highly recommended to downsample your data to 200–250 Hz.** This ensures that a standard 8-level wavelet decomposition provides enough band-range for the low-frequency bands (below 5 Hz) and allows for accurate drift removal. 
-
-**Q: How many wavelet levels should I use?**
-
-**A:** Use at least **8 wavelet levels**. Because wavelet decomposition is dyadic (dividing the Nyquist frequency in half consecutively), the exact Hz bounds will shift slightly depending on your sampling rate. 
+**A:** High original sampling rates (e.g., 1000 Hz) require too many wavelet levels to accurately reach low frequencies. **It is highly recommended to downsample your data to 200–250 Hz.** This ensures that a standard 8-level wavelet decomposition provides enough band-range for the low-frequency bands (below 5 Hz) and allows for accurate drift removal. Because wavelet decomposition is dyadic (dividing the Nyquist frequency in half consecutively), the exact Hz bounds will shift slightly depending on your sampling rate. 
 
 **Q: If I band-pass filter my data beforehand, how should I configure the `lowcut_frequency`?**
 
