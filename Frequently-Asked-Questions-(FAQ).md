@@ -24,6 +24,14 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 6. Extract epochs.
 7. Run ICA to catch residual artifacts (Optional).
 
+**Q: GEDAI does not do a good job at denoising my EEG data. What could be going wrong?**
+
+**A:** If the denoising does not sufficiently remove artifacts, try the more aggressive `auto+` option and see if you get a higher SENSAI score (comparing the SENSAI score within the same recording is justified). If the denoising removes genuine brain signals (e.g. oscillations), try with the milder `auto-` setting. 
+
+If GEDAI removes generally all of the EEG data, this could indicate a problem with the channel locations/labels (you can check them using `Plot -> Channel locations -> By name`). 
+
+Finally, if GEDAI fails repeatedly independent of threshold setting, it might indicate a rarer case of EEG cap or head model 'misalignment', where the EEG electrodes have not been placed near the standard 10-5 system locations represented by their labels/locations and/or the head model is misspecified (i.e. check your leadfield matrix).
+
 **Q: Should I remove or interpolate bad channels before running GEDAI?**
 
 **A:** It is not strictly necessary. GEDAI performs its own intrinsic interpolation based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it or apply channel interpolation *after* GEDAI or ICA.
