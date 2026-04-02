@@ -36,6 +36,10 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 
 **A:** GEDAI automatically re-references your input data to an **Average Reference** (using Makoto's non-rank-deficient scheme). This is required because GEDAI's precomputed leadfield matrix is average-referenced. You technically do not need to re-reference before GEDAI, but you can do so after cleaning. 
 
+**Q: Has it been tested on other montages with more or less electrodes (e.g., <32, 32, 128, etc.)?**
+
+**A:** Yes, it has been tested with data ranging from low channel counts (10 channels) to high-density EEG (256 channels). Theoretically, the more channels you have, the better the denoising quality. Denoising data with fewer than 10 channels will be compromised, as there are fewer GED components available to remove.
+
 **Q: What if I have an asymmetric montage or missing electrodes?**
 
 **A:** GEDAI maps your actual electrode layout to its theoretical leadfield. Unless you have a severe asymmetry (e.g., an entirely missing hemisphere), GEDAI will still function well. Denoising accuracy is generally more impacted by critically low spatial coverage (e.g., fewer than 10 electrodes) than by spatial asymmetry.
