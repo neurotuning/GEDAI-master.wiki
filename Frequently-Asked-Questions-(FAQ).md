@@ -121,8 +121,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: How can I measure how much the data was changed by GEDAI?**
 
-**A:** 
-* **mean ENOVA**: An absolute metric. It represents the variance of the removed noise expressed as a proportion of the original EEG data's variance. It effectively tells you the percent "noise" removed (i.e. how noisy the original recording was).
+**A:** * **mean ENOVA**: An absolute metric. It represents the variance of the removed noise expressed as a proportion of the original EEG data's variance. It effectively tells you the percent "noise" removed (i.e. how noisy the original recording was).
 * **SENSAI score**: A relative metric of EEG quality *after* denoising indicating the "goodness of fit" between the denoised data and the theoretical leadfield matrix (higher is better), though this can vary between recordings and montages.
 
 **Q: Can I visualize the individual GED artifact components?**
