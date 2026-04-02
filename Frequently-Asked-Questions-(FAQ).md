@@ -44,7 +44,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **A:** GEDAI automatically re-references your input data to an **Average Reference** (using Makoto's non-rank-deficient scheme). This is required because GEDAI's precomputed leadfield matrix is average-referenced. You technically do not need to re-reference before GEDAI, but you can do so after cleaning. 
 
-**Q: Has it been tested on other montages with more or less electrodes (e.g., <32, 32, 128, etc.)?**
+**Q: Has it been tested on other montages with more or less electrodes (e.g., <32, 64 128, etc.)?**
 
 **A:** Yes, it has been tested with data ranging from low channel counts (10 channels) to high-density EEG (256 channels). Theoretically, the more channels you have, the better the denoising quality. Denoising data with fewer than 10 channels will be compromised, as there are fewer GED components available to remove.
 
@@ -95,7 +95,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 * `auto+`: Stronger threshold (removes more noise, may sacrifice some signal).
 * `auto-`: Milder threshold (retains more signal, may leave some noise).
 
-*Note:* If you want finer control, newer versions of GEDAI (v1.5) allow decimal inputs for threshold strength (0 to 10) available through the command-line. (for reference: auto- = 4, auto = 7, auto+ = 8.5).
+*Note:* If you want finer control, newer versions of GEDAI (v1.5) allow decimal inputs for threshold strength (0 to 10) available through the command-line. (for reference: `auto-` = 4, `auto` = 7, `auto+` = 8.5).
 
 **Q: Should I use the "Reject bad epochs" (ENOVA) feature?**
 
