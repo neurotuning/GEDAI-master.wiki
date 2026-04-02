@@ -15,7 +15,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 
 **Q: Where does GEDAI fit into a standard EEG preprocessing pipeline?**
 
-**A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for standard or ERP analysis (e.g., with BioSemi) looks like this:
+**A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for standard or ERP analysis looks like this:
 1. Load channel locations.
 2. Remove non-brain channels (EOG, ECG, etc.).
 3. Re-reference.
