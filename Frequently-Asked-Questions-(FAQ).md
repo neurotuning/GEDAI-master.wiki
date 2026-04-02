@@ -103,7 +103,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: What if I would like to run GEDAI with a "custom" reference covariance matrix (e.g. derived from empirical data or another leadfield)?**
 
-**A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):**
+**A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):
 
 [EEG] = GEDAI(EEG, 'auto', 12, 0.5, `your_custom_refCOV`);
 
@@ -113,7 +113,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Is it safe to perform 1/f, connectivity, cross-frequency coupling, or microstate analysis on GEDAI-cleaned data?**
 
-**A:** **Yes.** While GEDAI relies on a theoretical leadfield of independent sources, GEDAI acts strictly as a *spatial filter*. It identifies artifacts based on spatial signatures (covariance) and removes them. Temporal dynamics—such as 1/f characteristics and correlated brain signals—are allowed to vary freely and are preserved. Thus, you can consider GEDAI being more like 'spatial' ICA (which does not enforce temporal independence, commonly used in fMRI) rather than "temporal" ICA (which enforces temporal but not spatial independence). 
+**A:** **Yes.** While GEDAI relies on a theoretical leadfield of independent sources, GEDAI acts strictly as a *spatial filter*. It identifies artifacts based on spatial signatures (channel covariance) and removes them. Temporal dynamics—such as 1/f characteristics and correlated brain signals—are allowed to vary freely and are preserved. Thus, you can consider GEDAI being more like 'spatial' ICA (which does not enforce temporal independence, commonly used in fMRI) rather than "temporal" ICA (which enforces temporal but not spatial independence). 
 
 **Q: Is it necessary or valid to run ICA *after* GEDAI?**
 
