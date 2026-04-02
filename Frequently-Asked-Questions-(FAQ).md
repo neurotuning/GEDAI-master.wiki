@@ -117,7 +117,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Is it necessary or valid to run ICA *after* GEDAI?**
 
-**A:** While ICA is not required, running it after GEDAI (e.g., alongside IClabel) is a great sanity check to remove any stubborn, residual ocular or muscular artifacts. Because GEDAI reduces rank locally epoch-by-epoch, you might wonder about ICA's reliability—but in practice, there is typically more than enough rank left in the data to validly identify main artifact components. 
+**A:** While ICA is not required, running it after GEDAI (e.g., alongside IClabel) is a valid sanity check to remove any potentially residual ocular or muscular artifacts. Because GEDAI reduces rank locally epoch-by-epoch, you might wonder about ICA's reliability—but in practice, there is typically more than enough rank left in the data to validly identify main artifact components. 
 
 **Q: How can I measure how much the data was changed by GEDAI?**
 
