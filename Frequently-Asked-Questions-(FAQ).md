@@ -16,7 +16,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 **Q: Where does GEDAI fit into a standard EEG preprocessing pipeline?**
 
 **A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for resting-state or ERP analysis looks like this:
-1. Load channel locations.
+1. Load channel labels or locations.
 2. Remove non-brain channels (EOG, ECG, etc.).
 3. Downsample and/or re-reference.
 4. Band-pass filter (and apply dedicated line noise removal if needed).
