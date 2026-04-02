@@ -38,7 +38,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: How does GEDAI handle line noise? Should I use tools like ZapLine?**
 
-**A:** While GEDAI can handle line noise, its upper wavelet frequencies are quite wide-band and might "wash out" narrow-band noise, occasionally leaving subtle residual line noise. Using a dedicated line-noise removal tool like **ZapLine** *before* running GEDAI is highly recommended, as both methods complement each other (and both are based on generalized eigenvalue decomposition).
+**A:** While GEDAI can handle line noise, its upper wavelet frequencies are quite wide-band and might "wash out" narrow-band noise, occasionally leaving residual line noise. Using a dedicated line-noise removal tool like **ZapLine** *before* running GEDAI is highly recommended, as both methods complement each other (and both are based on generalized eigenvalue decomposition).
 
 **Q: Do I need to re-reference my data before or after GEDAI?**
 
