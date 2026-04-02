@@ -42,7 +42,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Do I need to re-reference my data before or after GEDAI?**
 
-**A:** GEDAI automatically re-references your input data to an **Average Reference** (using Makoto's non-rank-deficient scheme). This is required because GEDAI's precomputed leadfield matrix is average-referenced. You technically do not need to re-reference before GEDAI, but you can do so after cleaning. 
+**A:** GEDAI automatically re-references your input data to an **Average Reference** (using Makoto's non-rank-deficient scheme). This is required because GEDAI's precomputed leadfield matrix is average-referenced. You technically do not need to re-reference before GEDAI, but you can obviously do so after cleaning. 
 
 **Q: Has it been tested on other montages with more or less electrodes (e.g., <32, 64, 128, etc.)?**
 
