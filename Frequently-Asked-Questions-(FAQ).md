@@ -18,7 +18,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 **A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for standard or ERP analysis looks like this:
 1. Load channel locations.
 2. Remove non-brain channels (EOG, ECG, etc.).
-3. Re-reference.
+3. Downsample and/or re-reference.
 4. Band-pass filter (and apply dedicated line noise removal if needed).
 5. **Apply GEDAI.**
 6. Extract epochs.
