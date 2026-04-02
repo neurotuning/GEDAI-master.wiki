@@ -66,7 +66,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: GEDAI runs out of memory on my computer with long datasets. What should I do?**
 
-**A:** Memory overhead multiplies significantly when parallel processing is enabled. If you are working with longer recordings (e.g., >15 minutes), **turn off Parallel processing** (set to `false` or untick the GUI box). Processing continuously in a single run without parallelization should prevent out-of-memory errors, even on datasets over an hour long.
+**A:** Memory overhead multiplies significantly when parallel processing is enabled. If you are working with longer recordings (e.g., >15 minutes), **turn off Parallel processing** (set to `false` or untick the GUI box). Processing continuously in a single run without parallelization should prevent out-of-memory errors, even on datasets several hours long.
 
 ---
 
