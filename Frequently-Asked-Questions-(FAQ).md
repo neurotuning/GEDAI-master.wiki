@@ -95,11 +95,17 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 * `auto+`: Stronger threshold (removes more noise, may sacrifice some signal).
 * `auto-`: Milder threshold (retains more signal, may leave some noise).
 
-*Note:* If you want finer control, newer versions of GEDAI (v1.5) allow decimal inputs for threshold strength (0 to 10) available through the command-line. (for reference: 4 = auto-, 7 = auto, 8.5 = auto+).
+*Note:* If you want finer control, newer versions of GEDAI (v1.5) allow decimal inputs for threshold strength (0 to 10) available through the command-line. (for reference: auto- = 4, auto = 7, auto+ = 8.5).
 
 **Q: Should I use the "Reject bad epochs" (ENOVA) feature?**
 
 **A:** This is optional [Default: false]. It prevents GEDAI from trying to clean potentially "irrecoverable" bad data segments (for example, if most electrodes lost contact with the scalp during movement). It uses the Explained Noise Variance (ENOVA) metric. A threshold of 0.9 removes segments with >90% noise variance, while an aggressive 0.3 removes segments with >30% noise.
+
+**Q: What if I would like to run GEDAI with a "custom" reference covariance matrix (e.g. derived from empirical data or another leadfield)?**
+
+**A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):
+
+[EEG] = GEDAI(EEG, 'auto', 12, 0.5, `your_custom_refCOV`);
 
 ---
 
