@@ -87,7 +87,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 * `auto+`: Stronger threshold (removes more noise, may sacrifice some signal).
 * `auto-`: Milder threshold (retains more signal, may leave some noise).
 
-*Note:* If you want finer control, newer versions of the code allow decimal inputs (0 to 10) that adapt across all bands (e.g., 4 ≈ auto-, 7 ≈ auto, 8.5 ≈ auto+). Avoid older hardcoded numerical thresholds, as they apply the exact same threshold to every band indiscriminately.
+*Note:* If you want finer control, newer versions of GEDAI (v1.5) allow decimal inputs for threshold strength (0 to 10) available through the command-line. (for reference: 4 = auto-, 7 = auto, 8.5 = auto+).
 
 **Q: Should I use the "Reject bad epochs" (ENOVA) feature?**
 
