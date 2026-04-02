@@ -6,6 +6,8 @@ Here you can find the tutorials for the GEDAI plugin.
 
 * [[Tutorials]]
 
+* [[Frequently Asked Questions (FAQ)]]
+
 
 ## 📜 **Citation**
 
