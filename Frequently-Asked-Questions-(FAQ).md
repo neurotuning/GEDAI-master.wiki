@@ -50,7 +50,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: What if I have an asymmetric montage or missing electrodes?**
 
-**A:** GEDAI maps your actual electrode layout to its theoretical leadfield. Unless you have a severe asymmetry (e.g., an entirely missing hemisphere), GEDAI will still function well. Denoising accuracy is generally more impacted by critically low spatial coverage (e.g., fewer than 10 electrodes) than by spatial asymmetry.
+**A:** GEDAI maps your actual electrode layout to its theoretical leadfield. Unless you have a severe asymmetry (e.g., an entirely missing hemisphere), GEDAI should still function relatively well. Denoising accuracy is generally more impacted by critically low spatial coverage (e.g., fewer than 10 electrodes) than by spatial asymmetry.
 
 ---
 
@@ -103,7 +103,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: What if I would like to run GEDAI with a "custom" reference covariance matrix (e.g. derived from empirical data or another leadfield)?**
 
-**A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):
+**A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):**
 
 [EEG] = GEDAI(EEG, 'auto', 12, 0.5, `your_custom_refCOV`);
 
