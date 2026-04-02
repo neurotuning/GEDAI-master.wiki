@@ -1,6 +1,6 @@
 [![DOI:10.1101/2025.10.04.680449v1](http://img.shields.io/badge/DOI-10.1101/2025.10.04.680449-green.svg)](https://doi.org/10.1101/2025.10.04.680449)
 
-Here you can find the tutorials for the GEDAI plugin.
+Here you can find additional information for using the GEDAI plugin.
 
 * [Installation](Installation)
 
