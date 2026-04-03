@@ -127,4 +127,4 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Can I visualize the individual GED artifact components?**
 
-**A:** Since GEDAI denoises individual epochs (which can be of sub-second duration), visualizing individual components would cause information overload, as GED generates thousands of them (e.g., a 60-channel, 100-second recording with a 1-second epoching window would yield 6,000 components). Instead, it is better to analyze the **discarded noise data** (the second output of GEDAI) by looking at its power spectrum or running IClabel on the discarded data to see what was removed.
+**A:** Since GEDAI denoises individual epochs (which can be of sub-second duration), visualizing individual components would cause information overload, as GED generates thousands of them (e.g., a 60-channel, 100-second recording with a 1-second epoching window would yield 6,000 components). Instead, it is better to analyze the **discarded noise data** (the second output of GEDAI) by looking at its power spectrum or running ICA (e.g.IClabel) on the discarded data to see what independent components it contains.
