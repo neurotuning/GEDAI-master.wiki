@@ -34,11 +34,11 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Should I remove or interpolate bad channels before running GEDAI?**
 
-**A:** It is not strictly necessary. GEDAI performs its own intrinsic interpolation based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it or apply channel interpolation *after* GEDAI or ICA.
+**A:** It is not strictly necessary. GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it or apply channel interpolation *after* GEDAI or ICA.
 
 **Q: How does GEDAI handle line noise? Should I use tools like ZapLine?**
 
-**A:** While GEDAI can handle line noise, its upper wavelet frequencies are quite wide-band and might "wash out" narrow-band noise, occasionally leaving residual line noise. Using a dedicated line-noise removal tool like **ZapLine** *before* running GEDAI is highly recommended, as both methods complement each other (and both are based on generalized eigenvalue decomposition).
+**A:** While GEDAI can handle line noise, its upper wavelet frequencies are quite wide-band and might "wash out" narrow-band noise, occasionally leaving residual line noise. Using a dedicated line-noise removal tool like **ZapLine** (or notch-filtering) *before* running GEDAI is highly recommended, as both methods complement each other (and both are based on generalized eigenvalue decomposition).
 
 **Q: Do I need to re-reference my data before or after GEDAI?**
 
