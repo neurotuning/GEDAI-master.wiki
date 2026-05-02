@@ -18,11 +18,10 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 **A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for resting-state or ERP analysis looks like this:
 1. Load channel labels or locations.
 2. Remove non-brain channels (EOG, ECG, etc.).
-3. Downsample and/or re-reference.
+3. Downsample.
 4. Band-pass filter (and apply dedicated line noise removal if needed).
 5. **Apply GEDAI.**
 6. Extract epochs.
-7. Run ICA to catch residual artifacts (Optional).
 
 **Q: GEDAI does not do a good job at denoising my EEG data. What could be going wrong?**
 
@@ -34,7 +33,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Should I remove or interpolate bad channels before running GEDAI?**
 
-**A:** It is not strictly necessary. GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it or apply channel interpolation *after* GEDAI or ICA.
+**A:** Removing bad channels is not strictly necessary. GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it if there are less than 20% bad channels. Otherwise, run channel rejection, run GEDAI, then apply channel interpolation.
 
 **Q: How does GEDAI handle line noise? Should I use tools like ZapLine?**
 
@@ -99,7 +98,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Should I use the "Reject bad epochs" (ENOVA) feature?**
 
-**A:** This is optional [Default: false]. It prevents GEDAI from trying to clean potentially "irrecoverable" bad data segments (for example, if most electrodes lost contact with the scalp during movement). It uses the Explained Noise Variance (ENOVA) metric. A threshold of 0.9 removes segments with >90% noise variance, while an aggressive 0.3 removes segments with >30% noise.
+**A:** This is optional [Default: false]. It prevents GEDAI from trying to clean potentially "irrecoverable" bad data segments (for example, if most electrodes lost contact with the scalp during movement). It uses the Explained Noise Variance (ENOVA) metric. A threshold of 0.9 completely rejects segments defined by >90% noise variance removed by GEDAI, while an aggressive 0.3 removes segments with >30% noise.
 
 **Q: What if I would like to run GEDAI with a "custom" reference covariance matrix (e.g. derived from empirical data or another leadfield)?**
 
@@ -117,7 +116,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Is it necessary or valid to run ICA *after* GEDAI?**
 
-**A:** While ICA is not required, running it after GEDAI (e.g., alongside IClabel) is a valid sanity check to remove any potentially residual ocular or muscular artifacts. Because GEDAI reduces rank locally epoch-by-epoch, you might wonder about ICA's reliability—but in practice, there is typically more than enough rank left in the data to validly identify main artifact components. 
+**A:** ICA is technically not required. However, running it after GEDAI (e.g., alongside IClabel) is a valid sanity check to remove any potentially residual ocular or muscular artifacts. Because GEDAI reduces rank locally epoch-by-epoch, you might wonder about ICA's reliability—but in practice, there is typically more than enough rank left in the data to validly identify main artifact components. 
 
 **Q: How can I measure how much the data was changed by GEDAI?**
 
