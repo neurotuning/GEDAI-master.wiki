@@ -93,7 +93,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: What minimum recording duration do you recommend for GEDAI when using the default setting of 12 wavelet cycles?**
 
-**A:** The minimum recording length depends on the number of `wavelet_cycles` AND the `low_cut_frequency` (i.e., `wavelet_cycles * 1 / low_cut_frequency`). Since the epoch duration (in seconds) is dependent on wavelet frequency, the minimum recording length is essentially constrained by the epoch duration of the lowest wavelet band (i.e., the one with the lowest frequency and longest period). 
+**A:** As a general rule, the EEG recording should be >30 seconds. However, the minimum recording length depends on the number of `wavelet_cycles` AND the `low_cut_frequency` (i.e., `wavelet_cycles * 1 / low_cut_frequency`). Since the epoch duration (in seconds) is dependent on wavelet frequency, the minimum recording length is essentially constrained by the epoch duration of the lowest wavelet band (i.e., the one with the lowest frequency and longest period). 
 
 The GEDAI output provides you with the epoch size (in seconds) for all the wavelet bands. If the largest epoch size (pertaining to the lowest wavelet frequency) exceeds the recording length, then the `low_frequency` will be raised automatically and all the wavelet coefficients below that frequency will be simply zeroed rather than GEDAI "denoised."
 
@@ -148,7 +148,7 @@ The GEDAI output provides you with the epoch size (in seconds) for all the wavel
 
 **Q: How do I interpret the "SENSAI visualization: Subspace Similarity vs Epoch Power" output figure?**
 
-<img width="1500" height="552" alt="image" src="https://github.com/user-attachments/assets/05555d3e-8e07-442f-9151-70629fffa482" />
+<img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/05555d3e-8e07-442f-9151-70629fffa482" />
 
 
 
