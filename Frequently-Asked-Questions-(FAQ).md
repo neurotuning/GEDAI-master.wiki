@@ -148,7 +148,7 @@ The GEDAI output provides you with the epoch size (in seconds) for all the wavel
 
 **Q: How do I interpret the "SENSAI visualization: Subspace Similarity vs Epoch Power" output figure?**
 
-<img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/05555d3e-8e07-442f-9151-70629fffa482" />
+<img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/05555d3e-8e07-442f-9151-70629fffa482" />
 
 
 
