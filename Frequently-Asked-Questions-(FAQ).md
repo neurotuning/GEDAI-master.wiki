@@ -15,7 +15,7 @@ Welcome to the GEDAI Denoising FAQ. This page addresses common questions regardi
 
 **Q: Where does GEDAI fit into a standard EEG preprocessing pipeline?**
 
-**A:** For the best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for resting-state or ERP analysis looks like this:
+**A:** For best results, GEDAI should be applied to continuous, lightly preprocessed data. A recommended pipeline for resting-state or ERP analysis looks like this:
 1. Load channel labels or locations.
 2. Remove non-brain channels (EOG, ECG, etc.).
 3. Downsample.
@@ -33,7 +33,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Should I remove or interpolate bad channels before running GEDAI?**
 
-**A:** Removing bad channels is not strictly necessary. GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it if there are less than 20% bad channels. Otherwise, run channel rejection, followed by GEDAI, then apply channel interpolation.
+**A:** It shouldn't matter much whether you interpolate before or after GEDAI. Removing bad channels is not strictly necessary beforehand because GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it if there are less than 20% bad channels. Otherwise, run channel rejection, followed by GEDAI, then apply channel interpolation.
 
 **Q: How does GEDAI handle line noise? Should I use tools like ZapLine?**
 
@@ -43,13 +43,13 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **A:** GEDAI automatically re-references your input data to an **Average Reference** (using Makoto's non-rank-deficient scheme). This is required because GEDAI's precomputed leadfield matrix is average-referenced. You technically do not need to re-reference before GEDAI, but you can obviously do so after cleaning. 
 
-**Q: Has it been tested on other montages with more or less electrodes (e.g., <32, 64, 128, etc.)?**
+**Q: Does GEDAI require a minimum number of EEG channels or a specific electrode montage?**
 
-**A:** Yes, it has been tested with data ranging from low channel counts (10 channels) to high-density EEG (256 channels). Theoretically, the more channels you have, the better the denoising performance. Denoising data with less than 10 channels will be compromised, as there are fewer GED components available to remove.
+**A:** There is no specific montage required. It has been tested with data ranging from low channel counts (10 channels) to high-density EEG (256 channels). However, for complex non-stationary noise, the fewer channels you have, the worse GEDAI will perform (because there are fewer GED components available to be removed within a single denoising epoch). **6 channels is really the minimum**, and with this number, the denoising will be less than optimal.
 
 **Q: What if I have an asymmetric montage or missing electrodes?**
 
-**A:** GEDAI maps your actual electrode layout to its theoretical leadfield. Unless you have a severe asymmetry (e.g., an entirely missing hemisphere), GEDAI should still function relatively well. Denoising accuracy is generally more impacted by critically low spatial coverage (e.g., fewer than 10 electrodes) than by spatial asymmetry.
+**A:** GEDAI maps your actual electrode layout to its theoretical leadfield. Unless you have a severe asymmetry (e.g., an entirely missing hemisphere), GEDAI should still function relatively well. Denoising accuracy is generally more impacted by critically low spatial coverage than by spatial asymmetry.
 
 ---
 
@@ -57,11 +57,11 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Can I run GEDAI on data that has already been epoched?**
 
-**A:** **No.** GEDAI must be applied to continuous raw data (a 2D matrix of channels × time). It cannot process pre-epoched, 3D data matrices. You should denoise the continuous data first, and then segment your epochs.
+**A:** **No.** GEDAI must be applied to continuous raw data (a 2D matrix of channels × time). It cannot process pre-epoched, 3D data matrices. You should denoise the continuous data first, and then segment your epochs. 
 
-**Q: What does the "Epoch size" parameter in GEDAI mean, then?**
+**Q: When I run GEDAI on a short recording, I get an “Arrays have incompatible sizes” error. Does this indicate insufficient recording length?**
 
-**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wave cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs. If you want more "dynamic" denoising (i.e. sensitivity to artifacts with shorter duration) you can decrease the epoch size from 12 cycles to 6 cycles, for example.
+**A:** No, it shouldn't be related to insufficient recording length (an insufficient recording length will just lead to an automatically higher `low_cut_frequency`). This error is most probably due to your data **not being 2-dimensional** (i.e., the data is already epoched and not continuous). 
 
 **Q: GEDAI runs out of memory on my computer with long datasets. What should I do?**
 
@@ -87,6 +87,24 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 ## 4. Core Parameters & Thresholding
 
+**Q: What does the "Epoch size" parameter in GEDAI mean?**
+
+**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wavelet cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs. 
+
+**Q: What minimum recording duration do you recommend for GEDAI when using the default setting of 12 wavelet cycles?**
+
+**A:** The minimum recording length depends on the number of `wavelet_cycles` AND the `low_cut_frequency` (i.e., `wavelet_cycles * 1 / low_cut_frequency`). Since the epoch duration (in seconds) is dependent on wavelet frequency, the minimum recording length is essentially constrained by the epoch duration of the lowest wavelet band (i.e., the one with the lowest frequency and longest period). 
+
+The GEDAI output provides you with the epoch size (in seconds) for all the wavelet bands. If the largest epoch size (pertaining to the lowest wavelet frequency) exceeds the recording length, then the `low_frequency` will be raised automatically and all the wavelet coefficients below that frequency will be simply zeroed rather than GEDAI "denoised."
+
+**Q: If I have a very short recording (e.g., 12 seconds), what parameter adjustments are needed? Is it scientifically acceptable to reduce the number of wavelet cycles?**
+
+**A:** Yes, it is scientifically acceptable; this is a tunable parameter. To reduce the longest epoch size for a short recording, your best option is to reduce the number of `wavelet_cycles` (e.g., to 6 or even 2–4 cycles). For a wavelet lower frequency of 1 Hz, 4 cycles would be equivalent to 4 seconds. A lower number of cycles also allows GEDAI to capture "sharper" artifacts in time.
+
+**Q: Is there a minimum number of epochs or windows required for reliable SENSAI threshold estimation?**
+
+**A:** The mathematical minimum is 1 epoch, but it is best to use **> 4 epochs** for reliable estimation.
+
 **Q: How should I set the Denoising Strength?**
 
 **A:** It is best to use the adaptive, SENSAI-based options:
@@ -104,7 +122,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **A:** You can do this using the command line with a custom [channel x channel] reference matrix predefined in a MATLAB workspace variable (e.g., `your_custom_refCOV`):
 
-[EEG] = GEDAI(EEG, 'auto', 12, 0.5, `your_custom_refCOV`);
+`[EEG] = GEDAI(EEG, 'auto', 12, 0.5, your_custom_refCOV);`
 
 ---
 
@@ -127,3 +145,35 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 **Q: Can I visualize the individual GED artifact components?**
 
 **A:** Since GEDAI denoises individual epochs (which can be of sub-second duration), visualizing individual components would cause information overload, as GED generates thousands of them (e.g., a 60-channel, 100-second recording with a 1-second epoching window would yield 6,000 components). Instead, it is better to analyze the **discarded noise data** (the second output of GEDAI) by looking at its power spectrum or running ICA (e.g.IClabel) on the discarded data to see what independent components it contains.
+
+**Q: How do I interpret the "SENSAI visualization: Subspace Similarity vs Epoch Power" output figure?**
+
+<img width="1275" height="552" alt="image" src="https://github.com/user-attachments/assets/05555d3e-8e07-442f-9151-70629fffa482" />
+
+
+
+**A:** This figure visually summarizes how effectively GEDAI separated genuine brain activity (signal) from artifacts (noise) by comparing the spatial patterns of your data to a theoretical brain model. 
+
+Here is a breakdown of how to read the plots and metrics:
+
+* **The Axes:**
+    * **Y-axis (SSI - Subspace Similarity Index):** This measures how closely the spatial topography of an epoch matches the theoretical brain model (the BEM leadfield). A value closer to **1.0** (marked by the dashed yellow line) indicates the activity is highly likely to be originating from the brain. 
+    * **X-axis (Epoch Power in dB):** This represents the amplitude or strength of the signal in that specific time window. Artifacts often (but not always) have higher power than resting brain activity.
+
+* **Left Panel (Before Denoising):**
+    This displays your raw EEG epochs prior to cleaning. The color gradient corresponds to the SSI score (yellow/green is more brain-like, blue/purple is less brain-like). You will typically see a wide spread of data here, where epochs with high power and low SSI are clear indicators of prominent, non-brain artifacts (like blinks or gross muscle movement).
+
+* **Right Panel (After Denoising):**
+    This illustrates the core separation achieved by the algorithm, dividing the data into two distinct clusters (along with density distribution curves on the top and right borders):
+    * **Green dots (Signal):** These are the components GEDAI identified as genuine brain activity and kept. Notice how they cluster tightly near the 1.0 line, indicating high spatial similarity to the brain leadfield.
+    * **Red dots (Noise):** These are the artifact components GEDAI removed. They generally exhibit lower similarity to the brain leadfield and are often scattered across a wider range of power levels.
+
+* **Sub-optimal Denoising Outcomes:**  
+    * **Noise-in-the-Signal**: The **Red** (Noise) cluster contains some **Green** (Signal) dots (i.e. under-cleaning, "noise" components were missclassified as "signal")  
+    * **Signal-in-the-Noise**: The **Green** (Signal) cluster contains some **Red** (Noise) dots (i.e. over-cleaning, "signal" components were missclassified as "noise")
+
+
+* **Key Metrics:**
+    * **Signal Silhouette Score:** This is a clustering metric that evaluates how cleanly separated the "Signal" (green) and "Noise" (red) groups are. A score close to 1.0 (e.g., 0.97) represents excellent, distinct separation, meaning the algorithm confidently isolated artifacts from brain signals.
+    * **Mean SSSI (Signal Subspace Similarity Index):** The average similarity score of the *retained* brain data (you want this to be high).
+    * **Mean NSSI (Noise Subspace Similarity Index):** The average similarity score of the *rejected* artifact data (you generally expect this to be much lower than the SSSI).
