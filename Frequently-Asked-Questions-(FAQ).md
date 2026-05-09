@@ -174,6 +174,6 @@ Here is a breakdown of how to read the plots and metrics:
 
 
 * **Key Metrics:**
-    * **Signal Silhouette Score:** This is a clustering metric that evaluates how cleanly separated the "Signal" (green) and "Noise" (red) groups are. A score close to 1.0 (e.g., 0.97) represents excellent, distinct separation, meaning the algorithm confidently isolated artifacts from brain signals.
+    * **Signal Silhouette Score:** This is a clustering metric that evaluates how cleanly separated the "Signal" (green) and "Noise" (red) groups are along the SSI axis. A score close to 1.0 (e.g., 0.97) represents excellent, distinct separation, meaning the algorithm confidently isolated artifacts from brain signals.
     * **Mean SSSI (Signal Subspace Similarity Index):** The average similarity score of the *retained* brain data (you want this to be high).
     * **Mean NSSI (Noise Subspace Similarity Index):** The average similarity score of the *rejected* artifact data (you generally expect this to be much lower than the SSSI).
