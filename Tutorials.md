@@ -5,7 +5,7 @@
 After importing your EEG data, go to `Edit -> Channel locations` to import channel labels/locations. 
 
 Make sure that: 
-* EEG channel labels (e.g. "Fp1", "Fz", etc without any trailing characters) 
+* EEG channel labels (e.g. "Fp1", "Fz", etc) 
 
 or
 
