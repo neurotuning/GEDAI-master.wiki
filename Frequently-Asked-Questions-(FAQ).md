@@ -55,13 +55,16 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 ## 2. Data Structure, Epoching & Memory Management
 
-**Q: Can I run GEDAI on data that has already been epoched?**
+**Q: Where can I access the denoising metrics and other internal GEDAI parameters after processing?**
 
-**A:** **No.** GEDAI must be applied to continuous raw data (a 2D matrix of channels × time). It cannot process pre-epoched, 3D data matrices. You should denoise the continuous data first, and then segment your epochs. 
+**A:** 
+All denoising metrics, thresholds, and signal-quality scores are automatically saved directly into your dataset within the `EEG.etc.GEDAI` field. This structure serves as a comprehensive "flight recorder" for the entire denoising process. 
 
-**Q: When I run GEDAI on a short recording, I get an “Arrays have incompatible sizes” error. Does this indicate insufficient recording length?**
+Inside `EEG.etc.GEDAI`, you will find the Explained Noise Variance (ENOVA) and SENSAI scores broken down per epoch, channel, and frequency band, allowing you to easily identify which specific data segments were the most heavily contaminated. It also logs the exact sliding thresholds dynamically calculated by the algorithm over time. 
 
-**A:** No, it shouldn't be related to insufficient recording length (an insufficient recording length will just lead to an automatically higher `low_cut_frequency`). This error is most probably due to your data **not being 2-dimensional** (i.e., the data is already epoched and not continuous). 
+Additionally, this structure contains your data rejection statistics. Most notably, the `samples_to_keep` field provides a binary mask array indicating exactly which time-points were retained and which were discarded. This may be useful if you need to perfectly synchronize other continuous data streams (like ECG or eye-tracking) with your newly pruned EEG data. 
+
+Finally, the `visualization_metrics` field stores the detailed Subspace Similarity and Silhouette scores used to generate the SENSAI 2D scatter plots.
 
 **Q: GEDAI runs out of memory on my computer with long datasets. What should I do?**
 
@@ -73,7 +76,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: What sampling rate is ideal for GEDAI?**
 
-**A:** High original sampling rates (e.g., 1000 Hz) require too many wavelet levels to accurately reach low frequencies. **It is highly recommended to downsample your data to 200–250 Hz.** This ensures that a standard 8-level wavelet decomposition provides enough band-range for the low-frequency bands (below 5 Hz) and allows for accurate drift removal. Because wavelet decomposition is dyadic (dividing the Nyquist frequency in half consecutively), the exact Hz bounds will shift slightly depending on your sampling rate. 
+**A:** High original sampling rates (e.g., 1000 Hz) require more wavelet levels to accurately reach low frequencies. **For optimal memory consumption and speed, it is recommended to downsample your data to 200–250 Hz.** This ensures that a standard 8-level wavelet decomposition provides enough band-range for the low-frequency bands (below 5 Hz) and allows for accurate drift removal. Because wavelet decomposition is dyadic (dividing the Nyquist frequency in half consecutively), the exact Hz bounds will shift slightly depending on your sampling rate. 
 
 **Q: If I band-pass filter my data beforehand, how should I configure the `lowcut_frequency`?**
 
