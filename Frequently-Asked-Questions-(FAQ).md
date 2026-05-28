@@ -97,7 +97,7 @@ Finally, the `visualization_metrics` field stores the detailed Subspace Similari
 
 **Q: What does the "Epoch size" parameter in GEDAI mean?**
 
-**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wavelet cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs. 
+**A:** The **Epoch size** [Default: 12] in the GEDAI parameters refers strictly to the *denoising window* (the number of wavelet cycles for each wavelet band) used by the algorithm. It has nothing to do with your experimental EEG epochs. Lower this value to enhance sensitivity to transients or sharper artifacts in time.
 
 **Q: What minimum recording duration do you recommend for GEDAI when using the default setting of 12 wavelet cycles?**
 
