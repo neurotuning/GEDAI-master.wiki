@@ -55,6 +55,11 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 ## 2. Data Structure, Epoching & Memory Management
 
+**Q: What does the Sliding window option do?**
+
+**A:** By default, GEDAI optimizes a single, fixed artifacting threshold across the entire recording. While convenient, this assumes the EEG remains stationary. The Sliding window option dynamically adapts the denoising thereshold to account for slow physiological and environmental changes over time (such as sleep stage transitions, changes in cognitive or clinical states). Instead of running a single global optimization, GEDAI partitions the recording into overlapping temporal windows of your specified size (e.g., 20-60 seconds).
+
+
 **Q: Where can I access the denoising metrics and other internal GEDAI parameters after processing?**
 
 **A:** 
@@ -68,7 +73,7 @@ Finally, the `visualization_metrics` field stores the detailed Subspace Similari
 
 **Q: GEDAI runs out of memory on my computer with long datasets. What should I do?**
 
-**A:** Memory overhead multiplies significantly when parallel processing is enabled. If you are working with longer recordings (e.g., >15 minutes), **turn off Parallel processing** (set to `false` or untick the GUI box). Processing continuously in a single run without parallelization should prevent out-of-memory errors, even on datasets several hours long.
+**A:** Memory overhead multiplies significantly when parallel processing is enabled. If you are working with longer recordings (e.g., >15 minutes), **turn off Parallel processing** (set to `false` or untick the GUI box) and/or enable **Sliding window** processing (e.g. 20 seconds). Although slower, processing with sliding windows in a single run without parallelization should prevent out-of-memory errors, even on datasets several hours long.
 
 ---
 
