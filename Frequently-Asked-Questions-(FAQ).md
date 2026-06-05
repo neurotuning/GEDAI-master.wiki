@@ -33,7 +33,7 @@ Finally, if GEDAI fails repeatedly independent of threshold setting, it might in
 
 **Q: Should I remove or interpolate bad channels before running GEDAI?**
 
-**A:** Removing bad channels is not strictly necessary beforehand because GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. You can run automated bad channel rejection before GEDAI if you wish (GEVD is quite robust to rank reduction), but it is often easier to skip it if there are less than 20% bad channels. Otherwise, run channel rejection, followed by GEDAI, then apply channel interpolation.
+**A:** Removing bad channels is not strictly necessary beforehand because GEDAI performs its own intrinsic *component* based noisy channel correction based on a theoretical Boundary Element Method (BEM) leadfield, which performs comparably to classic spherical interpolation. If there seem to be be more than 10% bad channels, select GEDAI's automated bad channel rejection option with the default ENOVA threshold of 0.95.
 
 **Q: How does GEDAI handle line noise? Should I use tools like ZapLine?**
 
