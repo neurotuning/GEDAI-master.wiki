@@ -138,7 +138,7 @@ The GEDAI output provides you with the epoch size (in seconds) for all the wavel
 
 **Q: Is it safe to perform 1/f, connectivity, cross-frequency coupling, or microstate analysis on GEDAI-cleaned data?**
 
-**A:** **Yes.** While GEDAI relies on a theoretical leadfield of independent sources, GEDAI acts strictly as a *spatial filter*. It identifies artifacts based on spatial signatures (channel covariance) and removes them. Temporal dynamics—such as 1/f characteristics and correlated brain signals—are allowed to vary freely and are preserved. Thus, you can consider GEDAI being more like 'spatial' ICA (which does not enforce temporal independence, commonly used in fMRI) rather than "temporal" ICA (which enforces temporal but not spatial independence). 
+**A:** **Yes.** While GEDAI relies on a theoretical leadfield of independent sources, GEDAI acts strictly as a *spatial filter*. It identifies artifacts based on spatial signatures (channel covariance) and removes them. Temporal dynamics—such as 1/f characteristics and correlated brain signals—are allowed to vary freely and are preserved. Thus, you can consider GEDAI being more like 'spatial' ICA (which does not enforce temporal independence, commonly used in fMRI) rather than "temporal" ICA (which enforces temporal but not spatial independence). To be exact, since GEDAI is based on generalized eigendecomposition, it neither enforces temporal nor spatial independence (or orthogonality) in the sensor space.
 
 **Q: Is it necessary or valid to run ICA *after* GEDAI?**
 
